@@ -1,0 +1,504 @@
+<html>
+    <head>
+        <style>
+
+             * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #030303;
+    color: #000000;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.hero {
+    min-height: 100vh;
+    width: 100%;
+    padding: 42px 3.1%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+}
+
+
+/* NAVIGATION BAR */
+
+.navbar {
+    position: sticky;
+    top: 15px;
+    z-index: 1000;
+
+    width: 93.8%;
+    min-height: 78px;
+    margin:0;
+    padding: 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* GLASS EFFECT */
+    background: rgba(74, 7, 31, 0.55);
+
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 100px;
+
+    box-shadow:
+        0 0 5px rgba(255,255,255,0.5),
+        0 0 15px rgba(255,255,255,0.25),
+        inset 0 0 10px rgba(255,255,255,0.05);
+
+    transition: background 0.3s ease;
+}
+
+
+/* LOGO */
+
+.logo {
+    font-family: 'Jersey 10', sans-serif;
+    font-size: 65px;
+    color: #a51c55;
+    text-decoration: none;
+    letter-spacing: 0px;
+}
+.logo:hover{
+    color: #ffffff;
+    text-shadow: 0 0 10px #ff5199;
+}
+
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.nav-links a {
+    color: #e9dfe3;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px #ffffff;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* PLAYGROUND SECTION */
+
+.playground {
+    width: 100%;
+    min-height: 100vh;
+    background: #000000;
+    color: #111;
+    overflow: visible;
+    position: relative;
+}
+
+
+/* MAIN FLOATING AREA */
+
+.playground-stage {
+    position: relative;
+    width: 100%;
+    min-height: 950px;
+    overflow: visible;
+
+    background-image:
+        linear-gradient(rgba(0,0,0,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px);
+
+    background-size: 25px 25px;
+}
+
+
+/* CENTRE HEADING */
+
+.playground-title {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+    z-index: 2;
+}
+
+.playground-title h1 {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 90px;
+    font-weight: normal;
+    color: #a51c55;
+}
+
+.playground-title p {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15px;
+    margin-top: 12px;
+    color: #ffffff;
+}
+
+
+/* FLOATING PROJECTS */
+
+.floating-project {
+    position: absolute;
+    display: block;
+    width: 280px;
+    z-index: 3;
+
+    transition:
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
+
+    animation: floatProject 1s ease-in-out infinite alternate;
+}
+
+.floating-project img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 15px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+
+
+/* PROJECT POSITIONS - DESKTOP */
+
+.project-one {
+    top: 10%;
+    left: 25%;
+    width: 350px;
+    transform: rotate(-12deg);
+}
+
+.project-two {
+    top: 10%;
+    right: 20%;
+    width: 350px;
+    transform: rotate(9deg);
+}
+
+.project-three {
+    bottom: -14%;
+    left: 15%;
+    width: 330px;
+    transform: rotate(5deg);
+}
+
+.project-four {
+    bottom: 5%;
+    right: 3%;
+    width: 300px;
+    transform: rotate(-9deg);
+}
+
+.project-five {
+    top: 40%;
+    left: 6%;
+    width: 280px;
+    transform: rotate(-8deg);
+}
+
+.project-six {
+    bottom: -10%;
+    right: 33%;
+    width: 300px;
+    transform: rotate(10deg);
+}
+
+
+
+/* FLOATING ANIMATION */
+
+@keyframes floatProject {
+    from {
+        translate: 0 0;
+    }
+
+    to {
+        translate: 0 -18px;
+    }
+}
+
+
+/* HOVER INTERACTION */
+
+.floating-project:hover {
+    z-index: 10;
+    scale: 1.06;
+    cursor: pointer;
+}
+
+/* OVERLAY BACKGROUND */
+
+.project-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(15px);
+}
+
+.project-overlay:target {
+    display: flex;
+}
+
+
+/* CLICK OUTSIDE TO CLOSE */
+
+.overlay-background {
+    position: absolute;
+    inset: 0;
+}
+
+
+/* PROJECT IMAGE */
+
+.overlay-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 90%;
+    max-height: 85vh;
+}
+
+.overlay-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+
+/* CLOSE BUTTON */
+
+.overlay-close {
+    position: absolute;
+    top: -45px;
+    right: -45px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: white;
+    color: black;
+    font-size: 27px;
+    text-decoration: none;
+}
+
+
+@media (max-width: 760px) {
+
+    .playground-stage {
+        min-height: 1100px;
+    }
+
+    .playground-title {
+        top: 48%;
+        width: 95%;
+    }
+
+    .playground-title h1 {
+        font-size: 55px;
+    }
+
+    .floating-project {
+        width: 160px;
+    }
+
+    .project-one {
+        top: 8%;
+        left: 3%;
+        width: 170px;
+    }
+
+    .project-two {
+        top: 15%;
+        right: 2%;
+        width: 145px;
+    }
+
+    .project-three {
+        top: 38%;
+        left: 2%;
+        width: 155px;
+    }
+
+    .project-four {
+        bottom: 5%;
+        right: 2%;
+        width: 175px;
+    }
+
+    .project-five {
+        top: 58%;
+        left: 3%;
+        width: 140px;
+    }
+
+    .project-six {
+        top: 55%;
+        right: 3%;
+        width: 150px;
+    }
+}
+
+        </style>
+    </head>
+
+    <head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreya | Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <section class="playground" id="playground">
+
+    <main class="hero" id="home">
+
+        <!-- NAVIGATION BAR -->
+        <header class="navbar">
+
+            <a href="index.html" class="logo">SHREYA</a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html#projects">WORK</a>
+                <a href="about.html">ABOUT</a>
+                <a href="#playground">PLAYGROUND</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+        </header>
+
+    <div class="playground-stage">
+
+        <!-- CENTRE HEADING -->
+
+        <div class="playground-title">
+            <h1>My Playground</h1>
+            <p>Snapshots, explorations, and side-projects.</p>
+        </div>
+
+
+        <!-- PROJECT 1 -->
+
+        <a href="EA1_Shreya-Dalvi_Dior_Imaging1_2025.jpg" class="floating-project project-one">
+            <img src="mockup-4.png" alt="Project 1">
+        </a>
+
+
+        <!-- PROJECT 2 -->
+
+        <a href="final colour yellow.jpg" class="floating-project project-two">
+            <img src="card photo.jpg" alt="Project 2">
+        </a>
+
+
+        <!-- PROJECT 3 -->
+
+        <a href="fanta-photoshop.jpg" class="floating-project project-three">
+            <img src="fanta-photoshop.jpg" alt="Project 3">
+        </a>
+
+
+        <!-- PROJECT 4 -->
+
+        <a href="butterfly-poster.png" class="floating-project project-four">
+            <img src="butterfly-poster.png" alt="Project 4">
+        </a>
+
+        <!-- PROJECT 5 -->
+
+        <a href="nike-poster-2.png" class="floating-project project-five">
+            <img src="nike-poster-2.png" alt="Project 5">
+        </a>
+
+        <!-- PROJECT 6 -->
+
+        <a href="guitar-poster-2.png" class="floating-project project-six">
+            <img src="guitar-poster-2.png" alt="Project 6">
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT OVERLAYS -->
+
+<div class="project-overlay" id="project1">
+    <a href="#playground" class="overlay-background"></a>
+    <div class="overlay-content">
+        <a href="#playground" class="overlay-close">×</a>
+        <img src="project-1.png" alt="Project 1">
+    </div>
+</div>
+
+<div class="project-overlay" id="project2">
+    <a href="#playground" class="overlay-background"></a>
+    <div class="overlay-content">
+        <a href="#playground" class="overlay-close">×</a>
+        <img src="project-2.png" alt="Project 2">
+    </div>
+</div>
+
+<div class="project-overlay" id="project3">
+    <a href="#playground" class="overlay-background"></a>
+    <div class="overlay-content">
+        <a href="#playground" class="overlay-close">×</a>
+        <img src="project-3.png" alt="Project 3">
+    </div>
+</div>
+
+<div class="project-overlay" id="project4">
+    <a href="#playground" class="overlay-background"></a>
+    <div class="overlay-content">
+        <a href="#playground" class="overlay-close">×</a>
+        <img src="project-4.png" alt="Project 4">
+    </div>
+</div>
+    </body>
+</html>

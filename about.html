@@ -1,0 +1,1535 @@
+<html>
+    <head>
+        <style>
+
+            * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #030303;
+    color: #ffffff;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.hero {
+    min-height: 100vh;
+    width: 100%;
+    padding: 42px 3.1%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+}
+
+
+/* NAVIGATION BAR */
+
+.navbar {
+    position: sticky;
+    top: 15px;
+    z-index: 1000;
+
+    width: 93.8%;
+    min-height: 78px;
+    margin:0;
+    padding: 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* GLASS EFFECT */
+    background: rgba(74, 7, 31, 0.55);
+
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 100px;
+
+    box-shadow:
+        0 0 5px rgba(255,255,255,0.5),
+        0 0 15px rgba(255,255,255,0.25),
+        inset 0 0 10px rgba(255,255,255,0.05);
+
+    transition: background 0.3s ease;
+}
+
+
+/* LOGO */
+
+.logo {
+    font-family: 'Jersey 10', sans-serif;
+    font-size: 65px;
+    color: #a51c55;
+    text-decoration: none;
+    letter-spacing: 0px;
+}
+.logo:hover{
+    color: #ffffff;
+    text-shadow: 0 0 10px #ff5199;
+}
+
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.nav-links a {
+    color: #e9dfe3;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px #ffffff;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+
+/* INTRO SECTION */
+
+.intro {
+    margin-top: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.greeting {
+    font-family: 'Jersey 10', sans-serif;
+    font-size: 30px;
+    color: #a51c55;
+    margin-bottom: 10px;
+}
+
+
+/* MAIN NAME CONTAINER */
+
+.name-container {
+    position: relative;
+    width: 950px;
+    max-width: 95vw;
+    height: 330px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    outline: none;
+}
+
+/* MAIN NAME */
+
+.main-name {
+    font-family: 'Jersey 10', sans-serif;
+    font-size: 180px;
+    font-weight: 400;
+    color: #94194b;
+    line-height: 1;
+    z-index: 1;
+}
+
+/* ELLIPSE */
+
+.orbit {
+    position: absolute;
+    width: 540px;
+    height: 220px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow: visible;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.orbit ellipse {
+    fill: none;
+    stroke: #eee9d9;
+    stroke-width: 3.5;
+}
+
+/* COMMON TAG STYLING */
+
+.tag {
+    position: absolute;
+    font-family: 'Jersey 10', sans-serif;
+    font-size: 65px;
+    line-height: 0.95;
+    color: white;
+    text-align: center;
+
+    opacity: 0;
+    transform: scale(0.7);
+
+    transition: all 0.35s ease;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* FOUR TAG POSITIONS */
+
+.tag-top-left {
+    top: -50px ;
+    left: -300px;
+}
+
+.tag-top-right {
+    top: -50px;
+    right: -200px;
+}
+
+.tag-bottom-left {
+    bottom: -30px;
+    left: -250px;
+}
+
+.tag-bottom-right {
+    bottom: -30px;
+    right: -250px;
+}
+
+/* SHOW TAGS ON HOVER */
+
+.name-container:hover .tag,
+.name-container:focus .tag,
+.name-container:active .tag {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* MAIN SHREYA HEADING */
+
+.name-container {
+    position: relative;
+    width: 540px;
+    height: 220px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-name {
+    font-family: 'Jersey 10', sans-serif;
+    font-size: 180px;
+    font-weight: 400;
+    color: #94194b;
+    line-height: 1;
+    z-index: 1;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   ABOUT ME SECTION
+===================================== */
+
+.about-section {
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #000;
+    overflow: visible;
+    padding: 30px 0 160px;
+    box-sizing: border-box;
+}
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.about-container {
+    width: 700px;
+    height: 700px;
+
+    max-width: 90vw;
+    max-height: none;
+    aspect-ratio: 1 / 1;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* STAR PNG */
+
+.about-star {
+    position: absolute;
+
+    width: 120%;
+    height: 120%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 1;
+}
+
+.about-star img {
+    width: 100%;
+    height: 130%;
+
+    object-fit: contain;
+    display: block;
+}
+
+/* =====================================
+   YOUR GIF
+===================================== */
+
+.about-image {
+    position: absolute;
+
+    width: 90%;
+    height: 90%;
+
+    left: 48%;
+    bottom: -18%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    z-index: 2;
+}
+
+.about-image img {
+    width: 140%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    display: block;
+}
+
+/* =====================================
+   FLOATING HII TEXT
+===================================== */
+
+.about-floating-text {
+    position: absolute;
+
+    top: 18%;
+    right: 12%;
+
+    z-index: 3;
+
+    animation: hii-float 3s ease-in-out infinite;
+
+    cursor: pointer;
+}
+
+.about-floating-text span {
+    display: block;
+
+    font-family: "Jersey 10", sans-serif;
+    font-size: clamp(65px, 9vw, 125px);
+
+    color: #f1f0d7;
+
+    -webkit-text-stroke: 1px #94194b;
+
+    transform: rotate(9deg);
+
+    transition:
+        transform .4s ease,
+        color .4s ease;
+}
+
+/* =====================================
+   TEXT HOVER INTERACTION
+===================================== */
+
+.about-floating-text:hover {
+    animation-play-state: paused;
+}
+
+.about-floating-text:hover span {
+    transform: translate(20px, -25px) rotate(-20deg) scale(1.5);
+    color: #f1f0d7;
+}
+
+/* =====================================
+   FLOATING ANIMATION
+===================================== */
+
+@keyframes hii-float {
+
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-15px) rotate(10deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(-10deg);
+    }
+
+    75% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+
+}
+
+/* =====================================
+   STAR APPEAR ANIMATION
+===================================== */
+
+@keyframes star-appear {
+
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 760px) {
+
+    .about-container {
+        width: 95vw;
+        height: 95vw;
+    }
+
+    .about-floating-text {
+        top: 17%;
+        right: 5%;
+    }
+
+    .about-floating-text span {
+        font-size: 18vw;
+    }
+
+    .about-image {
+        width: 85%;
+        height: 90%;
+    }
+
+}
+
+
+
+
+/* =====================================
+   EDUCATION + EXPERIENCE STACK
+===================================== */
+
+.education-experience {
+    width: 100%;
+    position: relative;
+    background: #000;
+
+    padding: 100px 0 0;
+
+    overflow: visible;
+}
+
+/* Shared scrolling area */
+
+.cards-stack {
+    width: 82%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    position: relative;
+    overflow: visible;
+
+    display: flex;
+    flex-direction: column;
+
+    /* Extra scroll distance after stacking */
+    padding-bottom: 0px;
+}
+
+/* =====================================
+   CARD BASE
+===================================== */
+
+.info-card {
+    width: 100%;
+    min-height: 320px;
+
+    box-sizing: border-box;
+
+    background: #000;
+
+    border: 18px solid #dedede;
+    border-radius: 55px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 40px;
+
+    text-align: center;
+
+    position: sticky;
+    top: 90px;
+}
+
+/* =====================================
+   EDUCATION
+===================================== */
+
+.education-card {
+    z-index: 1;
+
+    margin-bottom: 0;
+}
+
+/* =====================================
+   EXPERIENCE
+===================================== */
+
+.experience-card {
+    z-index: 2;
+
+    /* Controls when Experience reaches Education */
+    margin-top: 25vh;
+}
+
+/* =====================================
+   HEADINGS
+===================================== */
+
+.info-card h2 {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 34px;
+    font-weight: normal;
+
+    color: #000;
+    background: #dedede;
+
+    padding: 3px 20px;
+    border-radius: 30px;
+
+    margin: 0 0 20px;
+}
+
+/* =====================================
+   CONTENT
+===================================== */
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+    width: 100%;
+}
+
+.info-item h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+
+    color: #fff;
+    margin: 0;
+}
+
+.info-item p {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+
+    color: #dedede;
+
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 760px) {
+
+    .education-experience {
+        padding-top: 60px;
+    }
+
+    .cards-stack {
+        width: 90%;
+        padding-bottom: 0px;
+    }
+
+    .info-card {
+        min-height: 320px;
+        top: 70px;
+
+        border-width: 12px;
+        border-radius: 35px;
+
+        padding: 25px 15px;
+    }
+
+    .experience-card {
+        margin-top: 35vh;
+    }
+
+    .info-card h2 {
+        font-size: 27px;
+    }
+
+    .info-item h3 {
+        font-size: 15px;
+    }
+
+    .info-item p {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =====================================
+   EDUCATION + EXPERIENCE STACK
+===================================== */
+
+.education-experience {
+    width: 100%;
+    position: relative;
+    background: #000;
+    padding: 100px 0 0;
+    overflow: visible;
+}
+
+/* STACK CONTAINER */
+
+.cards-stack {
+    width: 82%;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    position: relative;
+    display: block;
+
+    /* Space for the cards to stack and then leave */
+    padding-bottom: 20vh;
+}
+
+/* =====================================
+   CARD BASE
+===================================== */
+
+.info-card {
+    width: 100%;
+    min-height: 320px;
+    box-sizing: border-box;
+
+    background: #000;
+    border: 18px solid #dedede;
+    border-radius: 55px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 40px;
+    text-align: center;
+
+    position: sticky;
+    top: 90px;
+
+    /* Prevent flex/grid stretching */
+    align-self: flex-start;
+}
+
+/* DESCRIPTION */
+
+.description {
+    width: 100%;
+    max-width: 1450px;
+    margin-top: auto;
+    padding-top: 60px;
+    text-align: center;
+}
+
+.description p {
+    
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #f5f2f3;
+}
+
+
+/* =====================================
+   EDUCATION CARD
+===================================== */
+
+.education-card {
+    z-index: 1;
+    margin-bottom: 0;
+}
+
+/* =====================================
+   EXPERIENCE CARD
+===================================== */
+
+.experience-card {
+    z-index: 2;
+
+    /* Distance before Experience slides over Education */
+    margin-top: 20vh;
+}
+
+/* =====================================
+   HEADINGS
+===================================== */
+
+.info-card h2 {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 34px;
+    font-weight: normal;
+
+    color: #000;
+    background: #dedede;
+
+    padding: 3px 20px;
+    border-radius: 30px;
+
+    margin: 0 0 20px;
+}
+
+/* =====================================
+   CONTENT
+===================================== */
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+    width: 100%;
+}
+
+.info-item h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+
+    color: #fff;
+    margin: 0;
+}
+
+.info-item p {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+
+    color: #dedede;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 760px) {
+
+    .education-experience {
+        padding-top: 60px;
+    }
+
+    .cards-stack {
+        width: 90%;
+        padding-bottom: 80vh;
+    }
+
+    .info-card {
+        min-height: 260px;
+        top: 70px;
+
+        border-width: 12px;
+        border-radius: 35px;
+
+        padding: 25px 15px;
+    }
+
+    .experience-card {
+        margin-top: 35vh;
+    }
+
+    .info-card h2 {
+        font-size: 27px;
+    }
+
+    .info-item h3 {
+        font-size: 15px;
+    }
+
+    .info-item p {
+        font-size: 13px;
+    }
+}
+
+
+
+/* =====================================
+   MY PROCESS - HANGING CARDS
+===================================== */
+
+.process-section {
+    width: 100%;
+    min-height: 600px;
+    background: #000;
+    padding: 0px 0 140px;
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+}
+
+
+/* HEADING */
+
+.process-heading {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 100px;
+    font-weight: normal;
+    color: #94194b;
+    margin: 0px;
+}
+
+
+/* VISIBLE GALLERY AREA */
+
+.process-window {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+
+/* CONTINUOUS MOVING TRACK */
+
+.process-track {
+    display: flex;
+    align-items: flex-start;
+    width: max-content;
+    gap: 65px;
+
+    animation: processMove 20s linear infinite;
+}
+
+
+/* EACH HANGING CARD */
+
+.process-hanger {
+    position: relative;
+    flex: 0 0 300px;
+    padding-top: 35px;
+
+    transform-origin: top center;
+
+    animation: cardSwing 3s ease-in-out infinite alternate;
+}
+
+
+
+
+
+/* PNG CARD */
+
+.process-card {
+    display: block;
+
+    width: 100%;
+    height: 450px;
+
+    object-fit: contain;
+
+    transform-origin: top center;
+}
+
+
+/* DIFFERENT SWING TIMINGS */
+
+.process-hanger:nth-child(2n) {
+    animation-delay: -1s;
+}
+
+.process-hanger:nth-child(3n) {
+    animation-delay: -2s;
+}
+
+.process-hanger:nth-child(4n) {
+    animation-delay: -.5s;
+}
+
+.process-hanger:nth-child(5n) {
+    animation-delay: -1.5s;
+}
+
+
+/* HORIZONTAL MOVEMENT */
+
+@keyframes processMove {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* GENTLE SWINGING MOVEMENT */
+
+@keyframes cardSwing {
+
+    from {
+        transform: rotate(-4deg);
+    }
+
+    to {
+        transform: rotate(4deg);
+    }
+
+}
+
+
+/* PAUSE WHEN HOVERED */
+
+.process-window:hover .process-track {
+    animation-play-state: running;
+}
+
+
+/* =================================
+   SKILLS STRIP + CONTACT SECTION
+================================= */
+
+.contact-section {
+    width: 100%;
+    min-height: 470px;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    padding-top: 0px;
+    box-sizing: border-box;
+}
+
+/* SKILLS STRIP */
+
+.contact-strip {
+    width: 95%;
+    margin: 0 auto;
+    padding: 15px 5px;
+    box-sizing: border-box;
+
+    background: #94194b;
+    color: #fff;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 16px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* CONTACT AREA */
+
+.contact-content {
+    width: 100%;
+    max-width: 850px;
+    height: 420px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* CONTACT HEADING */
+
+.contact-heading {
+    position: absolute;
+    top: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 400px;
+    height: 170px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2;
+    cursor: pointer;
+}
+
+.contact-heading h2 {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 120px;
+    font-weight: normal;
+    color: #94194b;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+}
+
+/* OVAL OUTLINE */
+
+.contact-ellipse {
+    position: absolute;
+    width: 390px;
+    height: 155px;
+
+    border: 3px solid #e6e8d5;
+    border-radius: 50%;
+
+    transform: rotate(7deg);
+    z-index: 1;
+}
+
+/* =================================
+   CONTACT ICON INTERACTION
+================================= */
+
+.contact-icon {
+    position: absolute;
+
+    left: 50%;
+    top: 190px;
+
+    color: #fff;
+    font-size: 52px;
+
+    text-decoration: none;
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 3;
+
+    /* transition:
+        transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.4s ease,
+        color 0.3s ease; */
+
+    transition: all 0.35s ease;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* ICON DESTINATIONS */
+
+.instagram {
+    --move-x: -180px;
+    --move-y: -90px;
+    width: 30%;
+}
+
+.linkedin {
+    --move-x: 340px;
+    --move-y: -80px;
+    width: 30%;
+}
+
+.behance {
+    --move-x: -180px;
+    --move-y: 130px;
+    width: 30%;
+}
+
+.phone {
+    --move-x: 100px;
+    --move-y: 150px;
+    width: 30%;
+}
+
+.email {
+    --move-x: 340px;
+    --move-y: 150px;
+    width: 30%;
+}
+
+/* ICONS MOVE OUT WHEN CONTACT AREA IS HOVERED */
+
+.contact-content:hover .contact-icon {
+    opacity: 1;
+    pointer-events: auto;
+
+    transform:
+        translate(-50%, -50%)
+        translate(var(--move-x), var(--move-y));
+}
+
+/* ICON HOVER EFFECT */
+
+.contact-icon:hover {
+    color: #94194b;
+    scale: 1.15;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 760px) {
+
+    .contact-section {
+        min-height: 390px;
+    }
+
+    .contact-strip {
+        font-size: 9px;
+        padding: 0px 5px;
+    }
+
+    .contact-content {
+        height: 350px;
+    }
+
+    .contact-heading {
+        width: 300px;
+        height: 130px;
+        top: 100px;
+    }
+
+    .contact-heading h2 {
+        font-size: 65px;
+    }
+
+    .contact-ellipse {
+        width: 290px;
+        height: 115px;
+    }
+
+    .contact-icon {
+        font-size: 38px;
+        top: 165px;
+    }
+
+    .instagram {
+        --move-x: -125px;
+        --move-y: -95px;
+    }
+
+    .linkedin {
+        --move-x: 125px;
+        --move-y: -95px;
+    }
+
+    .behance {
+        --move-x: -120px;
+        --move-y: 125px;
+    }
+
+    .phone {
+        --move-x: 0px;
+        --move-y: 145px;
+    }
+
+    .email {
+        --move-x: 120px;
+        --move-y: 125px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .contact-strip {
+        font-size: 7px;
+    }
+
+    .contact-heading {
+        width: 260px;
+    }
+
+    .contact-heading h2 {
+        font-size: 55px;
+    }
+
+    .contact-ellipse {
+        width: 250px;
+        height: 100px;
+    }
+
+    .contact-icon {
+        font-size: 32px;
+    }
+
+    .instagram {
+        --move-x: -105px;
+    }
+
+    .linkedin {
+        --move-x: 105px;
+    }
+
+    .behance {
+        --move-x: -100px;
+    }
+
+    .email {
+        --move-x: 100px;
+    }
+}
+
+/* TOUCHSCREEN DEVICES */
+
+@media (hover: none) {
+    .contact-content .contact-icon {
+        opacity: 1;
+        pointer-events: auto;
+        transform:
+            translate(-50%, -50%)
+            translate(var(--move-x), var(--move-y));
+    }
+}
+
+
+
+
+/* MATCH HOMEPAGE NAVBAR SIZE */
+
+.navbar {
+    width: 93.8%;
+    min-height: 78px;
+    height: 78px;
+    padding: 0 35px;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-size: 65px;
+}
+
+.nav-links {
+    gap: 60px;
+}
+
+.nav-links a {
+    font-size: 19px;
+}
+
+</style>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreya | Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+</head>
+
+        <body>
+                <main class="hero" id="home">
+
+        <!-- NAVIGATION BAR -->
+        <header class="navbar">
+
+            <a href="index.html" class="logo">SHREYA</a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html#projects">WORK</a>
+                <a href="about.html">ABOUT</a>
+                <a href="playground.html">PLAYGROUND</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+        </header>
+
+
+        
+<!-- ABOUT ME SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="about-container">
+
+        <!-- YOUR STAR PNG -->
+        <div class="about-star">
+            <img src="Star 1.png" alt="">
+        </div>
+
+        <!-- YOUR PORTRAIT GIF -->
+        <div class="about-image">
+            <img src="my-photo gif.gif" alt="About me">
+        </div>
+
+        <!-- FLOATING TEXT -->
+        <div class="about-floating-text">
+            <span>HII!</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DESCRIPTION -->
+        <section class="description" id="about">
+
+            <p>
+               Hello!! myself Shreya, and here you will know a little about me!!
+            </p>
+
+        </section>
+
+
+<!-- EDUCATION AND EXPERIENCE SECTION -->
+
+<section class="education-experience">
+
+    <div class="cards-stack">
+
+        <!-- EDUCATION CARD -->
+
+        <div class="info-card education-card">
+
+            <h2>EDUCATION</h2>
+
+            <div class="card-content">
+
+                <div class="info-item">
+                    <h3>Atlas Skilltech University (ISDI)</h3>
+                    <p>Bachelor of Design</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Mulund College of Commerce</h3>
+                    <p>for HSC</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Sharon English High School</h3>
+                    <p>for SSC</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXPERIENCE CARD -->
+
+        <div class="info-card experience-card">
+
+            <h2>EXPERIENCE</h2>
+
+            <div class="card-content">
+
+                <div class="info-item">
+                    <h3>INA Kreatives</h3>
+                    <p>Graphic Designer / Part time</p>
+                    <p>(July 2026 - Present)</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Occult Healer Shraddha</h3>
+                    <p>Logo Design / Freelance</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Punam Divine Centre</h3>
+                    <p>Logo Design / Freelance</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MY PROCESS - HANGING CARD GALLERY -->
+
+<section class="process-section">
+
+    <h2 class="process-heading">MY PROCESS</h2>
+
+    <div class="process-window">
+
+        <div class="process-track">
+
+            <!-- FIRST SET OF CARDS -->
+
+            <div class="process-hanger">
+                <img src="process mindmap.png" alt="Mindmapping" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process SHORT IDEAS.png" alt="Shortlisting Ideas" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process MOODBOARD.png" alt="Moodboarding" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process SKETCHES.png" alt="Rough Sketches" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process BRING TO LIFE.png" alt="Final Design" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process FINAL.png" alt="Final Outcome" class="process-card">
+            </div>
+
+
+            <!-- DUPLICATE SET FOR CONTINUOUS LOOP -->
+
+            <div class="process-hanger">
+                <img src="process mindmap.png" alt="" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process SHORT IDEAS.png" alt="" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process MOODBOARD.png" alt="" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process SKETCHES.png" alt="" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process BRING TO LIFE.png" alt="" class="process-card">
+            </div>
+
+            <div class="process-hanger">
+                <img src="process FINAL.png" alt="" class="process-card">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS STRIP + CONTACT SECTION -->
+
+<section class="contact-section" id="contact">
+
+    <!-- SKILLS STRIP -->
+    <div class="contact-strip">
+        BRANDING AND PACKAGING . PACKAGING DESIGN . ILLUSTRATIONS . PUBLICATION DESIGN
+    </div>
+
+    <!-- CONTACT AREA -->
+    <div class="contact-content">
+
+        <!-- CONTACT HEADING -->
+        <div class="contact-heading">
+            <h2>CONTACTS</h2>
+            <div class="contact-ellipse"></div>
+        </div>
+
+        <!-- INSTAGRAM -->
+        <a href="https://www.instagram.com/shreya_151831/?hl=en"
+           target="_blank"
+           class="contact-icon instagram"
+           aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+            <img src="insta png.png" alt="instagram" class="instagram">
+        </a>
+
+        <!-- LINKEDIN -->
+        <a href="https://www.linkedin.com/in/shreya-dalvi-3372a9373/"
+           target="_blank"
+           class="contact-icon linkedin"
+           aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+            <img src="linkedin png.png" alt="linkedin" class="linkedin">
+        </a>
+
+        <!-- BEHANCE -->
+        <a href="https://www.behance.net/shreyadalvi3"
+           target="_blank"
+           class="contact-icon behance"
+           aria-label="Behance">
+            <i class="fa-brands fa-square-behance"></i>
+            <img src="Behance png.png" alt="behance" class="behance">
+        </a>
+
+        <!-- PHONE -->
+        <a href="tel:+918591081546"
+           class="contact-icon phone"
+           aria-label="Phone">
+            <i class="fa-solid fa-phone"></i>
+            <img src="phone png.png" alt="phone" class="phone">
+        </a>
+
+        <!-- EMAIL -->
+        <a href="mailto:shreya.dalvi503@gmail.com"
+           class="contact-icon email"
+           aria-label="Email">
+            <i class="fa-regular fa-envelope"></i>
+            <img src="mail png.png" alt="mail" class="email">
+        </a>
+
+    </div>
+</section>
+
+
+
+
+        </body>
+</html>

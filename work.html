@@ -1,0 +1,337 @@
+<html>
+    <head>
+        <style>
+
+            
+            
+/* =====================================
+   PROJECTS SECTION
+===================================== */
+
+.projects-section {
+    width: 100%;
+    min-height: 700px;
+    background: #000;
+    padding: 70px 0 60px;
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+}
+
+/* HEADING */
+
+.projects-heading {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.projects-heading p {
+    font-family: "Space Grotesk", sans-serif;
+    color: #e6e8d5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.projects-heading h2 {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 85px;
+    font-weight: normal;
+    color: #94194b;
+    margin: 0;
+    line-height: 1;
+}
+
+/* GALLERY */
+
+.projects-gallery {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 5%;
+    box-sizing: border-box;
+}
+
+/* HORIZONTAL STACK */
+
+.projects-track {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1250px;
+
+    padding: 25px 0 50px;
+
+    transition: gap .65s cubic-bezier(.2,.8,.2,1);
+}
+
+/* PROJECT CARD */
+
+.project-card {
+    position: relative;
+    flex: 0 1 500px;
+    min-width: 0;
+
+    margin-left: -115px;
+
+    transform-origin: center center;
+    transition:
+        margin .65s cubic-bezier(.2,.8,.2,1),
+        transform .65s cubic-bezier(.2,.8,.2,1),
+        filter .65s ease;
+
+    cursor: pointer;
+}
+
+/* FIRST CARD */
+
+.project-card:first-child {
+    margin-left: 0;
+    transform: rotate(-5deg) translateY(10px);  
+}
+
+/* SECOND CARD */
+
+.project-card:nth-child(2) {
+    transform: rotate(3deg) translateY(-8px);
+}
+
+/* THIRD CARD */
+
+.project-card:nth-child(3) {
+    transform: rotate(-3deg) translateY(12px);
+}
+
+/* IMAGE */
+
+.project-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #eee;
+    border-radius: 4px;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,.35);
+}
+
+.project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform .6s ease;
+}
+
+/* PROJECT INFORMATION */
+
+.project-info {
+    margin-top: 16px;
+    color: #e6e8d5;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.project-info h3 {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin: 0 0 5px;
+}
+
+.project-info p {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* =====================================
+   HOVER - STACK OPENS
+===================================== */
+
+/* Spread all cards when gallery is hovered */
+
+.projects-track:hover .project-card {
+    margin-left: 18px;
+    transform: rotate(0deg) translateY(0) scale(.94);
+}
+
+/* Remove extra margin from first card */
+
+.projects-track:hover .project-card:first-child {
+    margin-left: 0;
+}
+
+/* Bring selected project forward */
+
+.projects-track .project-card:hover {
+    transform: translateY(-30px) scale(1.4);
+    z-index: 10;
+}
+
+/* Selected image enlarges slightly */
+
+.project-card:hover .project-image img {
+    transform: scale(1.04);
+}
+
+/* Dim the other cards slightly */
+
+.projects-track:hover .project-card:not(:hover) {
+    filter: brightness(.72);
+}
+
+/* FOOTER */
+
+.projects-footer {
+    text-align: center;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #94194b;
+    margin-top: 45px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 760px) {
+
+    .projects-section {
+        min-height: 600px;
+        padding: 55px 0;
+    }
+
+    .projects-heading {
+        margin-bottom: 65px;
+    }
+
+    .projects-heading h2 {
+        font-size: 60px;
+    }
+
+    .projects-gallery {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 25px 20px 45px;
+    }
+
+    .projects-track {
+        width: max-content;
+        justify-content: flex-start;
+    }
+
+    .project-card {
+        flex: 0 0 260px;
+        margin-left: -85px;
+    }
+
+    .project-card:first-child {
+        margin-left: 0;
+    }
+
+    .projects-track:hover .project-card {
+        margin-left: 12px;
+        transform: rotate(0deg) scale(.96);
+    }
+
+    .projects-track:hover .project-card:first-child {
+        margin-left: 0;
+    }
+
+    .projects-track .project-card:hover {
+        transform: translateY(-20px) scale(1.04);
+    }
+
+    .project-info h3 {
+        font-size: 21px;
+    }
+}
+
+
+
+
+        </style>
+    </head>
+
+    <body>
+    
+
+<!-- PROJECTS SECTION -->
+
+<section class="projects-section" id="projects">
+
+    <div class="projects-heading">
+        <p>SELECTED WORK</p>
+        <h2>MY PROJECTS</h2>
+    </div>
+
+    <div class="projects-gallery">
+
+        <div class="projects-track">
+
+            <!-- PROJECT 1 -->
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="Pop Tadka Behance-14.png" alt="Project 1">
+                </div>
+
+                <div class="project-info">
+                    <h3>POP TADKA</h3>
+                    <p>BRAND IDENTITY / PACKAGING / ILLUSTRATION</p>
+                </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="mockup-1.png" alt="Project 2">
+                </div>
+
+                <div class="project-info">
+                    <h3>PUBLICATION DESIGN</h3>
+                    <p>PRINT DESIGN / ILLUSTRATION</p>
+                </div>
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="mockups.png" alt="Project 3">
+                </div>
+
+                <div class="project-info">
+                    <h3>REBRANDING</h3>
+                    <p>BRANDING / PACKAGING</p>
+                </div>
+            </div>
+
+            <!-- PROJECT 4 -->
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="mockup-3.png" alt="Project 3">
+                </div>
+
+                <div class="project-info">
+                    <h3>ZINE</h3>
+                    <p>ILLUSTRATION / MIX-MEDIA / PRINT</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="projects-footer">HOVER TO EXPLORE</p>
+
+</section>
+
+
+
+
+    
+    </body>
+</html>
